@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto BCC Self</title>
+  <meta name="description" content="Outlook add-in that BCCs the sending address on every message you send.">
+  <style>
+    :root { --bg: #f0f2f5; --surface: #fff; --border: #e2e5ea; --text: #1a1a1a; --muted: #6b7280; --accent: #4f46e5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111318; --surface: #1b1e25; --border: #2a2e37; --text: #e8eaed; --muted: #9aa0a6; --accent: #8b85ff; }
+    }
+    body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 44rem; margin: 2.5rem auto; padding: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    h1 { display: flex; align-items: center; gap: .75rem; margin-top: 0; }
+    h1 img { width: 40px; height: 40px; }
+    h2 { font-size: 1.1rem; margin-top: 2rem; }
+    a { color: var(--accent); }
+    code { font-size: .9em; background: var(--bg); padding: .1em .35em; border-radius: 4px; }
+    .muted { color: var(--muted); }
+    li { margin: .35rem 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1><img src="assets/icon-128.png" alt="">Auto BCC Self</h1>
+  <p>An Outlook add-in that adds the sending address to the <strong>BCC</strong> line of every message, at the moment you press Send.</p>
+
+  <h2>Install (new Outlook, Outlook on the web)</h2>
+  <ol>
+    <li>Open <a href="https://aka.ms/olksideload" target="_blank" rel="noopener">aka.ms/olksideload</a> (opens the <em>Add-ins for Outlook</em> dialog).</li>
+    <li>Choose <strong>My add-ins</strong>, then <strong>Custom Addins</strong>, then <strong>Add a custom add-in</strong>, then <strong>Add from URL</strong>.</li>
+    <li>Paste <code>https://mkovacina.github.io/black-lion/outlook-auto-bcc/manifest.xml</code> and confirm.</li>
+  </ol>
+  <p class="muted">Adding from URL isn't available? Download <a href="manifest.xml" download>manifest.xml</a> and use <strong>Add from File</strong>. Organizations that block custom add-ins need an admin to deploy the manifest centrally (Microsoft 365 admin center, Integrated apps).</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Uses the message's <em>From</em> address, so shared mailboxes and send-as addresses are BCC'd as themselves.</li>
+    <li>Skips the BCC when the sender is already on To, Cc or Bcc.</li>
+    <li>Never blocks a send. If the add-in fails or can't load, the message goes out without the BCC.</li>
+  </ul>
+
+  <h2>Remove</h2>
+  <p>Open the same dialog, go to <strong>My add-ins</strong>, and remove <em>Auto BCC Self</em>.</p>
+</main>
+</body>
+</html>
