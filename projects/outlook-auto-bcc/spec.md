@@ -29,7 +29,8 @@ line of outgoing messages.
   `https://mkovacina.github.io/black-lion/outlook-auto-bcc/`
 - every URL in `manifest.xml` points there; change them all to host elsewhere
 - `index.html` is the install page and the project's entry on the site index
-- install: sideload via https://aka.ms/olksideload (Add from URL or Add from File),
+- install: sideload via https://aka.ms/olksideload with Add from File (Add from URL
+  is not available on every account),
   or an admin deploys it through the Microsoft 365 admin center
 
 ## Known limits

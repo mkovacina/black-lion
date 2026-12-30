@@ -28,3 +28,18 @@
 - **Dedupe.** No BCC when the sender is already on To, Cc or Bcc.
 - **Hosting.** GitHub Pages through the existing deploy workflow, so there is
   no new infrastructure.
+
+---
+
+## 2026-12-30 — Install from file
+
+**Prompt:**
+> i can't add from url but i can add from a file
+
+**Changes:**
+- `index.html`: Add from File is now the main install route; Add from URL is the fallback.
+
+**Notable decisions:**
+- **No change to the manifest.** A manifest added from a file still loads the
+  add-in's code from its hosted URLs, so the GitHub Pages deployment must be
+  live (merged to `main`) before the add-in can run.
